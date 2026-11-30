@@ -25,3 +25,39 @@ Z-Score (Standard Score):
 
     Note: Z-Score based outlier detection works best when data is (approximately)
     normally distributed, since it relies on mean and standard deviation.
+
+Use Cases of Z-Score:
+
+    1. Outlier Detection:
+       Find unusual values in a dataset (e.g., a sudden spike in sales,
+       an abnormal sensor reading) by flagging |Z| > 3.
+
+    2. Feature Scaling / Standardization (in ML):
+       Convert features with different units/ranges (e.g., age, salary)
+       into the same scale (mean=0, std=1) before feeding into ML models
+       like Linear Regression, KNN, SVM, PCA, etc.
+
+    3. Comparing Values from Different Distributions:
+       Compare a student's marks in Math (out of 100) vs English (out of 50)
+       by converting both to Z-scores - tells which subject they performed
+       relatively better in.
+
+    4. Anomaly Detection in Finance/Fraud:
+       Detect unusual transactions or stock price movements that deviate
+       far from normal/expected behavior.
+
+    5. Quality Control / Manufacturing:
+       Check if a product's measurement (weight, size) is within an
+       acceptable/normal range compared to the standard.
+
+    6. A/B Testing & Hypothesis Testing:
+       Z-score is used to calculate p-values and check statistical
+       significance of results.
+
+    7. Grading on a Curve:
+       Standardize exam scores across students/classes to rank performance
+       fairly, regardless of original scale.
+
+
+Z Score Normalization
+Z Score Outlier Detection

@@ -1,0 +1,58 @@
+IQR (Inter-Quartile Range):
+
+    IQR is another way to find outliers, but unlike Z-Score, it does not
+    depend on mean and standard deviation. Instead, it uses quartiles
+    (data split into 4 equal parts). Because of this, IQR works well even
+    when data is NOT normally distributed, or has existing outliers
+    (it is more robust than Z-Score).
+
+Quartiles (Easy Explanation):
+
+    When we sort data and divide it into 4 equal parts, the cut points are
+    called quartiles:
+
+    Q1 (25th percentile) -> 25% of data is below this value
+    Q2 (50th percentile) -> this is the Median (50% of data is below this)
+    Q3 (75th percentile) -> 75% of data is below this value
+
+    formula: IQR = Q3 - Q1
+
+    IQR tells us the spread of the middle 50% of the data.
+
+Outlier Detection using IQR:
+
+    formula:
+        Lower Bound = Q1 - 1.5 * IQR
+        Upper Bound = Q3 + 1.5 * IQR
+
+    Rule:
+    1. Calculate Q1, Q3 and IQR.
+    2. Calculate Lower Bound and Upper Bound using the formula above.
+    3. Any value below Lower Bound OR above Upper Bound is considered
+       an outlier.
+
+    Note: 1.5 is the commonly used multiplier, but some use 3 for
+    "extreme outliers" (stricter rule).
+
+Why 1.5 * IQR?
+    It is a standard, widely accepted rule (used in box plots) that
+    captures the normal spread of data while flagging values that are
+    unusually far from the middle 50%.
+
+IQR vs Z-Score:
+
+    1. IQR is based on median and quartiles -> not affected by extreme
+       values/outliers while calculating.
+    2. Z-Score is based on mean and standard deviation -> can get affected
+       by extreme values/outliers, and works best only on normal
+       distribution.
+    3. IQR is preferred when data is skewed or has many outliers already.
+
+Use Cases of IQR:
+
+    1. Outlier Detection in skewed data (e.g., salary, house prices) where
+       mean gets easily affected by extreme values.
+    2. Box Plot visualization - IQR is the foundation of box plots used in
+       EDA to visually spot outliers.
+    3. Robust data cleaning before feeding data into ML models.
+    4. Comparing spread of data across different groups/categories.
