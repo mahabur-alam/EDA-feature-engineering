@@ -1,0 +1,27 @@
+Z-Score (Standard Score):
+
+    Z-Score tells us how many standard deviations (sigma) a data point is away
+    from the mean. It converts any value into a standardized scale so we can
+    compare it against a normal distribution.
+
+    formula: Z = (X - mean) / sigma
+
+        X     = individual data point
+        mean  = mean of the data
+        sigma = standard deviation of the data
+
+    Interpretation:
+    1. Z = 0        -> value is exactly at the mean
+    2. Z > 0        -> value is above the mean
+    3. Z < 0        -> value is below the mean
+    4. |Z| tells us how far (in sigma units) the value is from the mean
+
+    Outlier detection using Z-Score:
+    1. Calculate Z-Score for every data point.
+    2. Commonly, if |Z| > 3, the point is considered an outlier
+       (based on the Empirical Rule: ~99.7% of data lies within 3 sigma of mean).
+    3. Points with |Z| > 2 or |Z| > 3 (threshold depends on use case) can be
+       flagged, capped, or removed as outliers.
+
+    Note: Z-Score based outlier detection works best when data is (approximately)
+    normally distributed, since it relies on mean and standard deviation.
