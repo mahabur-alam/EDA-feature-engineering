@@ -19,6 +19,43 @@ Quartiles (Easy Explanation):
 
     IQR tells us the spread of the middle 50% of the data.
 
+    Quartiles (Q1, Q2, Q3) are just specific percentiles:
+        Q1 = 25th percentile / lower Quartile
+        Q2 = 50th percentile (Median) / Second Quartile
+        Q3 = 75th percentile / Upper Quartile
+
+Example with an Array:
+
+    array = [12, 15, 14, 10, 100, 13, 12, 9, 11, 8]
+
+    Step 1: Sort the array
+        sorted = [8, 9, 10, 11, 12, 12, 13, 14, 15, 100]
+
+    Step 2: Find Q2 (Median)
+        n = 10 (even), so median = average of 5th and 6th value
+        5th value = 12, 6th value = 12
+        Q2 = (12 + 12) / 2 = 12
+
+    Step 3: Find Q1 (median of lower half, excluding Q2 if odd n)
+        lower half = [8, 9, 10, 11, 12]
+        Q1 = middle value = 10
+
+    Step 4: Find Q3 (median of upper half)
+        upper half = [12, 13, 14, 15, 100]
+        Q3 = middle value = 14
+
+    Step 5: Calculate IQR
+        IQR = Q3 - Q1 = 14 - 10 = 4
+
+    Step 6: Calculate Lower Bound and Upper Bound
+        Lower Bound = Q1 - 1.5 * IQR = 10 - 1.5*4 = 10 - 6 = 4
+        Upper Bound = Q3 + 1.5 * IQR = 14 + 1.5*4 = 14 + 6 = 20
+
+    Step 7: Check for outliers
+        Any value < 4 or > 20 is an outlier.
+        In our array, 100 > 20, so 100 is an OUTLIER.
+        All other values (8 to 15) are within range, so they are normal.
+
 Outlier Detection using IQR:
 
     formula:
@@ -38,6 +75,15 @@ Why 1.5 * IQR?
     It is a standard, widely accepted rule (used in box plots) that
     captures the normal spread of data while flagging values that are
     unusually far from the middle 50%.
+
+percentile:
+
+    Percentile tells us the position of a value in sorted data, in terms
+    of percentage. "Nth percentile" means N% of the data falls below that
+    value.
+
+    Example: If a value is at the 90th percentile, it means 90% of the
+    data is smaller than (below) it, and only 10% is bigger (above) it.
 
 IQR vs Z-Score:
 
