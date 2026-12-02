@@ -42,3 +42,6 @@ age_maximum = age_Q3 + 1.5 * age_iqr
 age_outlier_iqr = X_train[(X_train['Age'] < age_minimum) | (X_train['Age'] > age_maximum)]
 print(len(age_outlier_iqr))
 print(age_outlier_iqr)
+
+
+# fare IQR
