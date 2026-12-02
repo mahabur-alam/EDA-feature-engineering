@@ -45,3 +45,13 @@ print(age_outlier_iqr)
 
 
 # fare IQR
+fare_Q1 = X_train['Fare'].quantile(0.25)
+fare_Q3 = X_train['Fare'].quantile(0.75)
+
+fare_IQR = fare_Q3 - fare_Q1
+fare_minimum = fare_Q1 - 1.5 * fare_IQR
+fare_maximum = fare_Q3 + 1.5 * fare_IQR
+
+fare_outlier_IQR = X_train[(X_train['Fare'] < fare_maximum) | (X_train['Fare'] > fare_maximum)]
+print(len(fare_outlier_IQR))
+print(fare_minimum, fare_maximum)
