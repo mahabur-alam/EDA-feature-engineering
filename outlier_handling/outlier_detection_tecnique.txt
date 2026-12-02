@@ -1,0 +1,7 @@
+find/ detect outlier and remove:
+    1. Z-Score
+    2. IQR
+
+Outlier fixing way:
+    1. Delete
+    2. cap in range
