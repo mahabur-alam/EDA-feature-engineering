@@ -5,3 +5,89 @@ find/ detect outlier and remove:
 Outlier fixing way:
     1. Delete
     2. cap in range
+
+
+Z-Score: work on mean value (and standard deviation)
+IQR: work on median value (and quartiles Q1, Q3)
+
+Note:
+    - Z-Score uses mean + std -> best when data is normally distributed (bell curve).
+    - IQR uses median + quartiles -> best when data is skewed or already has outliers
+      (more robust, because median is not pulled by extreme values).
+
+Example (when to use which):
+
+    1. Student exam marks: [55, 60, 62, 65, 58, 61, 59]
+       -> clean, symmetric, normal-like data. Use Z-Score.
+
+    2. House prices / Salary: [20k, 25k, 30k, 28k, 22k, 500k]
+       -> one huge value (500k) pulls the MEAN up a lot, so Z-Score becomes
+          unreliable. The MEDIAN stays stable. Use IQR.
+
+    3. Why mean is risky here:
+       data = [10, 12, 11, 13, 1000]
+       mean   = 209.2  (dragged far up by 1000)
+       median = 12     (not affected by 1000)
+       -> IQR/median gives a more honest center, so it detects 1000 better.
+
+Simple rule of thumb:
+    Normal (bell curve) data  -> Z-Score
+    Skewed data / many outliers -> IQR
+
+
+==================================================================
+PRACTICE EXERCISES (try yourself, answers at the bottom)
+==================================================================
+
+Exercise 1 (IQR):
+    data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 100]
+    a) Find Q1, Q3 and IQR.
+    b) Find Lower Bound and Upper Bound (1.5 * IQR rule).
+    c) Which value(s) are outliers?
+
+Exercise 2 (Z-Score):
+    data = [50, 52, 48, 51, 49, 53, 47, 120]
+    mean = 58.75 , std = 24.1  (approx)
+    a) Calculate Z-Score for the value 120.
+    b) Is 120 an outlier? (use |Z| > 3 rule)
+
+Exercise 3 (Choose the method):
+    For each dataset, say Z-Score or IQR and why:
+    a) Daily temperature of a city for 1 month (mostly stable)
+    b) Income of people in a country (few very rich people)
+    c) Heights of students in a class
+    d) Number of likes on social media posts (some go viral)
+
+Exercise 4 (Fixing outliers):
+    data = [10, 12, 14, 13, 11, 95]
+    Upper Bound = 20 (assume already calculated)
+    a) If you DELETE the outlier, what is the new data?
+    b) If you CAP the outlier to the Upper Bound, what is the new data?
+
+
+------------------------------------------------------------------
+ANSWERS
+------------------------------------------------------------------
+
+Answer 1:
+    sorted = [1, 2, 3, 4, 5, 6, 7, 8, 9, 100]
+    Q1 = 3 , Q3 = 8 , IQR = 8 - 3 = 5
+    Lower = 3 - 1.5*5 = -4.5
+    Upper = 8 + 1.5*5 = 15.5
+    Outlier -> 100 (because 100 > 15.5)
+
+Answer 2:
+    Z = (120 - 58.75) / 24.1 = 61.25 / 24.1 = 2.54 (approx)
+    |Z| = 2.54 -> NOT greater than 3, so by strict rule it is NOT an
+    outlier (but with |Z| > 2 rule it would be flagged). This shows how
+    a single big value inflates the mean/std and can hide itself.
+
+Answer 3:
+    a) Z-Score  -> stable, normal-like data
+    b) IQR      -> skewed, few extreme rich values pull the mean
+    c) Z-Score  -> heights are usually normally distributed
+    d) IQR      -> viral posts create heavy skew / extreme values
+
+Answer 4:
+    a) Delete -> [10, 12, 14, 13, 11]      (95 removed)
+    b) Cap    -> [10, 12, 14, 13, 11, 20]  (95 replaced by Upper Bound 20)
