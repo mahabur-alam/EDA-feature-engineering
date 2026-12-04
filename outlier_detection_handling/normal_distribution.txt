@@ -1,0 +1,43 @@
+Normal Distribution (Simple Explanation):
+
+    Normal distribution is a way data is spread out, where most values are
+    close to the average (mean), and fewer values are far from it on both
+    sides. When we plot this data, it looks like a bell shape. That's why
+    it is also called "Bell Curve".
+
+    Example: Height of people, marks of students, weight of people -
+    most people are near the average, only a few are very short/very
+    tall (or very low/very high marks).
+
+Rules of Normal Distribution:
+
+    1. Bell Shaped:
+       The graph looks like a bell. Most data is in the middle (near mean),
+       very little data is on the left and right sides (ends).
+
+    2. Symmetrical:
+       Left side and right side of the curve are mirror images of each
+       other. That means mean, median and mode all are same and sit at
+       the center of the curve.
+
+    3. Mean = Median = Mode:
+       In a perfect normal distribution, these three values are equal and
+       located at the center.
+
+    4. Follows Empirical Rule (68-95-99.7 Rule):
+       - 68% of data lies within 1 sigma (standard deviation) of mean
+       - 95% of data lies within 2 sigma of mean
+       - 99.7% of data lies within 3 sigma of mean
+       (see empirical_rules_of_normal_distribution.txt for details)
+
+    5. Curve never touches the x-axis:
+       The tails of the curve keep going left and right but never touch
+       zero. They just get closer and closer to the x-axis.
+
+    6. Total area under the curve = 1 (or 100%):
+       This represents all the probability/data combined.
+
+Why it matters in EDA / Outlier Handling:
+    Many statistical techniques (like Z-Score) assume data is normally
+    distributed. If data follows normal distribution, we can easily use
+    mean and standard deviation to find outliers.
