@@ -55,3 +55,6 @@ fare_maximum = fare_Q3 + 1.5 * fare_IQR
 fare_outlier_IQR = X_train[(X_train['Fare'] < fare_maximum) | (X_train['Fare'] > fare_maximum)]
 print(len(fare_outlier_IQR))
 print(fare_minimum, fare_maximum)
+
+X_train['Fare'] = X_train['Fare'].clip(fare_minimum, fare_maximum)
+print(X_train['Fare'])
