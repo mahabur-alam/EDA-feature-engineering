@@ -30,8 +30,8 @@ X_test['encoded_Plcass'] = pclass_encoder.transform(X_test[['Pclass']]).ravel()
 
 print(X_test)
 
-X_train.drop(['encoded_Plcass'], axis=1, implace=True)
-X_test.drop(['encoded_Plcass'], axis=1, implace=True)
+X_train.drop(['encoded_Plcass'], axis=1, inplace=True)
+X_test.drop(['encoded_Plcass'], axis=1, inplace=True)
 
 
 # fit on train, transform both train and test (avoid data leakage)
