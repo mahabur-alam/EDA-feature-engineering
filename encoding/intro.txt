@@ -1,0 +1,20 @@
+Data:
+    1. Numerical -> age, fare, salary, price. (Value: -∞ to +∞)
+    2. Categorical -> Name, Group, Gender, Education Level, pClass, Embarked.
+
+Categorical Data Type:
+    1. Ordinal category (Ex: Study level) || follow an order (low < mid < high)
+    2. Nominal category (Ex: Gender) || no order (just names/labels)
+
+Encoding Type:
+    1. One Hot Encoding (use for Nominal category) -> no order, creates a column per category
+    2. Ordinal Encoding (use for Ordinal category) -> keeps the order (low=0, mid=1, high=2)
+    3. Label Encoding (use for target/output column) -> gives each category a number (0,1,2...)
+
+For ordinal category use:
+    1. Ordinal Encoding || order matters (we assign numbers that keep the order)
+
+For Nominal category use:
+    1. One Hot Encoding || no order (creates a new 0/1 column for each category)
+
+Note: Need encoding only for categorical data types
