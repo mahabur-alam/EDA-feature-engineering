@@ -1,0 +1,4 @@
+types of encoding:
+    1. one hot encoding
+    2. ordinal encoding
+    3. label encoding
