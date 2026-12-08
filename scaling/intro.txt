@@ -1,0 +1,15 @@
+Types/ Methods of Scaling:
+    1. standard Scaling (use z-score, normal distribution)
+    2. min & max Scaling (not have outliers)
+    3. Robust Scaling (have outliers)
+
+=> Column transformer
+    1. why use
+    2. how to use
+
+Scaling: Is a very important step of data preprocessing.
+
+Why need Scaling:
+    1. prevent model biasness
+    2. distance based algorithm (KNN, SVM, K means clustering)
+    3. To learn better for machine learning
