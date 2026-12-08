@@ -1,0 +1,13 @@
+data type:
+    1. numerical data
+    2. categorical data
+
+categorical data type:
+    1. ordinal
+    2. nominal
+
+Encoding type:
+    1. one hot Encoding - apply for nominal data types
+    2. ordinal Encoding - apply for ordinal data types
+    3. label Encoding - apply for labeled data type
+
