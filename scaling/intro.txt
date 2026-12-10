@@ -11,5 +11,5 @@ Scaling: Is a very important step of data preprocessing.
 
 Why need Scaling:
     1. prevent model biasness
-    2. distance based algorithm (KNN, SVM, K means clustering)
+    2. distance based algorithm (KNN, SVM, K-means clustering)
     3. To learn better for machine learning
